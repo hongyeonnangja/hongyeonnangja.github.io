@@ -206,6 +206,27 @@
   .plan.sel .ck{position:absolute; top:14px; right:15px; color:var(--gold-2); font-size:13px; display:block}
   .plan .ck{display:none}
 
+  /* 심화 추천 카드 */
+  .plans{gap:14px}
+  .plan-deep{margin-top:13px; padding-top:15px; border-color:rgba(230,200,142,.5);
+    background:linear-gradient(160deg,rgba(230,200,142,.15),rgba(230,200,142,.03));
+    box-shadow:0 0 0 1px rgba(230,200,142,.2), 0 30px 64px -46px rgba(230,200,142,.95)}
+  .plan-deep.sel{border-color:rgba(246,231,196,.92);
+    background:linear-gradient(160deg,rgba(230,200,142,.24),rgba(230,200,142,.06));
+    box-shadow:0 0 0 1px rgba(230,200,142,.4), 0 26px 60px -34px rgba(230,200,142,.95)}
+  .ribbon{position:absolute; top:-11px; left:50%; transform:translateX(-50%); white-space:nowrap;
+    font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:#1B1408; padding:4px 12px; border-radius:99px;
+    background:linear-gradient(90deg,#DFB873,#F9EFD4 50%,#DFB873);
+    box-shadow:0 10px 22px -12px rgba(230,200,142,.95), inset 0 1px 0 rgba(255,255,255,.7)}
+  .plan.plan-deep .ck{position:static; top:auto; right:auto; margin-left:1px; font-size:12px}
+  .plan-deep h4{font-size:17px; color:var(--gold-2)}
+  .plan-sub{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.55}
+  .plan-sub b{color:var(--gold-2)}
+  .plan ul li b{color:var(--gold-2); font-weight:600}
+  .plan-foot{margin-top:10px; padding-top:9px; border-top:1px dashed rgba(226,196,148,.22); font-size:10.8px; color:var(--muted); line-height:1.5}
+  .plan-deep .plan-foot{border-top-color:rgba(226,196,148,.3)}
+  .plan-foot b{color:var(--gold-2); font-weight:600}
+
   /* ---------- 주문 박스 ---------- */
   .order{margin-top:14px; border:1px solid var(--line); border-radius:20px; padding:16px 16px 15px; background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
   .orow{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted); padding:6px 0}
@@ -367,6 +388,33 @@
   .veil.inl{top:0; left:0; right:0; bottom:0; border-radius:9px}
   .veilwrap{position:relative; margin-top:7px; border-radius:9px; overflow:hidden}
 
+  /* ---------- 기본 vs 심화 비교 ---------- */
+  .diff{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px}
+  .diff .d{padding:11px 12px; border:1px solid var(--line-soft); border-radius:14px; background:rgba(255,255,255,.03)}
+  .diff .d.hot{border-color:rgba(230,200,142,.55); background:linear-gradient(160deg,rgba(230,200,142,.16),rgba(230,200,142,.03))}
+  .diff .dt{font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; color:var(--gold-deep)}
+  .diff .d.hot .dt{color:var(--gold)}
+  .diff .dn{font-family:var(--serif); font-size:14px; color:var(--ink); margin-top:3px}
+  .diff .dc{font-size:11px; color:var(--muted); margin-top:3px}
+  .diff .dc b{color:var(--gold-2)}
+  .diffonly{margin:0 0 12px; padding:10px 12px; border:1px dashed rgba(230,200,142,.32); border-radius:13px; background:rgba(230,200,142,.055); font-size:11.5px; color:var(--ink-2); line-height:1.62}
+  .diffonly b{color:var(--gold-2)}
+  .diffonly .row2{display:block; margin-top:4px; font-size:11px; color:var(--muted)}
+  .smtabs{display:flex; gap:5px; padding:3px; margin:0 0 12px; background:rgba(6,5,18,.6); border:1px solid var(--line-soft); border-radius:12px}
+  .smtabs button{flex:1; padding:9px 6px; border-radius:9px; font-size:11.8px; color:var(--muted); transition:background .15s,color .15s}
+  .smtabs button.on{background:linear-gradient(160deg,rgba(230,200,142,.26),rgba(230,200,142,.1)); color:var(--gold-2); box-shadow:inset 0 0 0 1px rgba(230,200,142,.38)}
+  .badge{font-family:var(--mono); font-size:8.5px; letter-spacing:.06em; border-radius:99px; padding:1px 7px; white-space:nowrap}
+  .badge.basic{color:var(--muted); border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.045)}
+  .badge.deep{color:var(--gold-2); border:1px solid rgba(230,200,142,.45); background:rgba(230,200,142,.13)}
+  .teasers li.deepitem{border-color:rgba(230,200,142,.3); background:rgba(230,200,142,.05)}
+  .teasers li.deepitem.off .veil{background:rgba(8,7,26,.86); -webkit-backdrop-filter:blur(6px) saturate(.9); backdrop-filter:blur(6px) saturate(.9)}
+  .teasers li.deepitem.off .veil::before{display:none}
+  .teasers li.deepitem.off .blurchip{opacity:.5}
+  .tearcard[data-mode="deep"] .deepitem .veil em.vb{display:none}
+  .tearcard[data-mode="basic"] .deepitem .veil em.vd{display:none}
+  .tline{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.6}
+  .tline .blurchip{padding:0 5px}
+
   @media print{
     body{background:#fff !important; color:#111}
     body::before, body::after{display:none !important}
@@ -406,7 +454,7 @@
       <div class="trust">
         <div><b>만세력·오행</b>실제 계산</div>
         <div><b>즉시</b>결제 후 바로</div>
-        <div><b>6항목</b>맞춤 리포트</div>
+        <div><b>6+3항목</b>맞춤 리포트</div>
       </div>
     </div>
   </header>
@@ -505,13 +553,27 @@
     <div class="steps"><span class="done">01 사주 입력</span><i></i><b>02 결제</b><i></i>03 리포트</div>
     <div class="eyebrow"><i></i>Choose</div>
     <h2>리포트 고르기</h2>
-    <p class="lede">결제하면 입력한 사주로 리포트가 만들어져요.</p>
+    <p class="lede">6항목만 볼지, 가려진 3항목까지 열지 고르세요. <b style="color:var(--gold-2)">처음이면 심화</b>가 안전해요.</p>
 
     <div class="plans" id="plans">
-      <label class="plan sel" data-plan="basic" data-price="5900">
-        <input type="radio" name="plan" value="basic" checked>
+      <label class="plan plan-deep sel" data-plan="deep" data-price="9900">
+        <input type="radio" name="plan" value="deep" checked>
+        <span class="ribbon">홍연낭자 추천 · 가장 많이 선택</span>
+        <div class="plan-top"><h4>심화 재회 리포트</h4><span class="price">9,900<small>원</small></span><span class="ck">✓</span></div>
+        <p class="plan-sub">기본 6항목 + 심화 3항목 — <b>9항목 전부 열람</b></p>
+        <ul>
+          <li>기본 6항목 전체 (점수·속마음·연락운·연락 가이드·피할 행동·30일)</li>
+          <li>추천 연락 문장 3개 — 그 사람 기질 맞춤</li>
+          <li>마음 열 때의 신호 체크리스트 4</li>
+          <li>그 사람 기질 풀이 (일주·오행)</li>
+        </ul>
+        <div class="plan-foot">기본에서 <b>가려지는 3항목</b>까지 — 추가 4,000원</div>
+      </label>
+      <label class="plan" data-plan="basic" data-price="5900">
+        <input type="radio" name="plan" value="basic">
         <span class="ck">✓</span>
         <div class="plan-top"><h4>기본 재회 리포트</h4><span class="price">5,900<small>원</small></span></div>
+        <p class="plan-sub">6항목만 가볍게 — 07~09 심화 3항목은 빠져요</p>
         <ul>
           <li>재회 신호 점수 · 그 사람 속마음</li>
           <li>연락운 시기 · 먼저 연락 가이드</li>
@@ -519,24 +581,13 @@
           <li>30일 흐름 가이드</li>
         </ul>
       </label>
-      <label class="plan" data-plan="deep" data-price="9900">
-        <input type="radio" name="plan" value="deep">
-        <span class="ck">✓</span>
-        <div class="plan-top"><h4>심화 재회 리포트</h4><span class="best">BEST</span><span class="price">9,900<small>원</small></span></div>
-        <ul>
-          <li>기본 리포트 6항목 전체 포함</li>
-          <li>추천 연락 문장 3개 (기질별)</li>
-          <li>그 사람 기질 풀이 (일주·오행)</li>
-          <li>마음 열 때의 신호 체크리스트 4</li>
-        </ul>
-      </label>
     </div>
 
     <div class="order" id="orderBox">
-      <div class="orow"><span>상품</span><b id="ordName">기본 재회 리포트</b></div>
+      <div class="orow"><span>상품</span><b id="ordName">심화 재회 리포트</b></div>
       <div class="orow"><span>사주</span><b id="ordWho">입력 대기</b></div>
       <div class="orow"><span>받을 곳</span><b id="ordContact">미입력</b></div>
-      <div class="orow total"><span>결제 금액</span><b id="ordAmount">5,900원</b></div>
+      <div class="orow total"><span>결제 금액</span><b id="ordAmount">9,900원</b></div>
 
       <div class="lab" style="margin-top:14px">결제 수단</div>
       <div class="payments" id="payments">
@@ -586,7 +637,7 @@
       <span>고객센터 — 카카오톡 채널 / 이메일 (개시 시 기입)</span>
       <span>환불 규정 — 리포트 생성 후에는 환불이 어려워요.</span>
     </div>
-    <div class="sig" id="sig">HONGYEON NANGJA · TEST BUILD v2 · 2026.12</div>
+    <div class="sig" id="sig">HONGYEON NANGJA · TEST BUILD v3 · 2026.12</div>
   </footer>
 
   <div class="admin" id="adminPanel">
@@ -613,8 +664,8 @@
 
 <div class="paybar">
   <div class="in">
-    <div class="sum"><span id="barLabel">기본 재회 리포트</span><b id="barPrice">5,900원</b></div>
-    <button class="cta" id="barCta" type="button">결제하기</button>
+    <div class="sum"><span id="barLabel">심화 · 9항목 전체</span><b id="barPrice">9,900원</b></div>
+    <button class="cta" id="barCta" type="button">심화로 받기</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -996,7 +1047,7 @@ function maskContact(s){
 /* ===================== 4. 상태 ===================== */
 var S = {
   myGender:'여성', myCal:'solar', ptGender:'남성', ptCal:'solar',
-  plan:'basic', method:'toss', order:null, preview:null, ptPreview:null
+  plan:'deep', method:'toss', order:null, preview:null, ptPreview:null, sampleMode:'deep'
 };
 var LSKEY = 'hongyeon.orders.v1';
 
@@ -1134,6 +1185,21 @@ function ohangChart(a, b){
 function veilBlock(inner, label){
   return '<div class="veilwrap">' + inner + '<div class="veil inl"><em>' + label + '</em></div></div>';
 }
+function deepVeil(inner){
+  return '<div class="veilwrap">' + inner +
+    '<div class="veil inl"><em class="vd">심화 리포트에서 열려요</em><em class="vb">기본에는 없는 항목이에요</em></div></div>';
+}
+function setSampleMode(mode){
+  S.sampleMode = mode === 'basic' ? 'basic' : 'deep';
+  var card = document.querySelector('#sampleOut .tearcard');
+  if (card) card.setAttribute('data-mode', S.sampleMode);
+  $$('#sampleOut [data-sm]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sm') === S.sampleMode); });
+  $$('#sampleOut .deepitem').forEach(function(li){ li.classList.toggle('off', S.sampleMode === 'basic'); });
+  var note = document.getElementById('sampleNote');
+  if (note) note.innerHTML = S.sampleMode === 'deep'
+    ? '☁︎ 구름을 걷으면 <b>9항목 전체</b>가 선명하게 열려요'
+    : '기본 5,900원에는 <b>01~06</b>만 — 07~09는 심화에서 열려요';
+}
 function renderSample(){
   var box = $('#sampleOut');
   if (!box) return;
@@ -1145,7 +1211,19 @@ function renderSample(){
   var first = m.dates[0] || { md:'12.19', dow:'목', days:3 };
   var h = '';
 
-  h += '<div class="tearcard">';
+  /* 기본 vs 심화 — 한눈 비교 */
+  h += '<div class="diff">' +
+    '<div class="d"><div class="dt">BASIC</div><div class="dn">기본 5,900원</div><div class="dc"><b>01~06</b> · 6항목</div></div>' +
+    '<div class="d hot"><div class="dt">DEEP · 추천</div><div class="dn">심화 9,900원</div><div class="dc"><b>01~09</b> · 9항목 전체</div></div>' +
+    '</div>' +
+    '<div class="diffonly"><b>심화에만 있는 3항목</b> — 07 추천 연락 문장 3개 · 08 마음 열 때의 신호 4 · 09 그 사람 기질 풀이' +
+      '<span class="row2">같은 사주로 계산돼요. 기본은 01~06에서 끝나고, 심화에서 07~09가 열려요.</span></div>' +
+    '<div class="smtabs" id="sampleTabs">' +
+      '<button type="button" data-sm="basic">기본 6항목만</button>' +
+      '<button type="button" data-sm="deep" class="on">심화 9항목 (추천)</button>' +
+    '</div>';
+
+  h += '<div class="tearcard" data-mode="deep">';
   h += '<div class="seal">紅<br>緣</div>';
   h += '<div class="tc-head"><div class="eyebrow"><i></i>Sample · 만세력 원국</div>' +
     '<h3>재회 연애사주 리포트<span class="tagmini">SAMPLE</span></h3>' +
@@ -1157,18 +1235,18 @@ function renderSample(){
   h += '<ul class="teasers">';
 
   /* 01 점수 — 오픈 */
-  h += '<li><div class="th"><span class="no">01</span><b>재회 신호 점수</b><span class="k">공개</span></div>' +
+  h += '<li><div class="th"><span class="no">01</span><b>재회 신호 점수</b><span class="badge basic">기본 포함</span></div>' +
     '<div class="trow"><span class="tnum">' + m.score + '<span>점</span></span>' +
     '<span class="tband">' + esc(m.bandTitle) + '</span></div>' +
     '<p class="tmicro">일간 ' + STEM[me.day[0]] + '(' + EL[m.me.chart.dayEl].k + ') ↔ ' + STEM[pt.day[0]] + '(' + EL[pt.dayEl].k + ') · 일지 ' +
       (m.flags.hap ? '육합' : m.flags.sam ? '삼합' : m.flags.chung ? '충' : m.flags.saeng ? '상생' : '동기') + '</p></li>';
 
   /* 02 속마음 — 문장 가림 */
-  h += '<li><div class="th"><span class="no">02</span><b>그 사람의 지금 마음</b><span class="k">미련·그리움·새로움</span></div>' +
+  h += '<li><div class="th"><span class="no">02</span><b>그 사람의 지금 마음</b><span class="badge basic">기본 포함</span></div>' +
     barsHTML(m.miss) + veilBlock('<p class="ttext">' + esc(m.miss.text) + '</p>', '핵심 문장 · 결제 후 공개') + '</li>';
 
   /* 03 연락운 — 시점 부분 가림 */
-  h += '<li><div class="th"><span class="no">03</span><b>연락운 시기</b><span class="k">부분 공개</span></div>' +
+  h += '<li><div class="th"><span class="no">03</span><b>연락운 시기</b><span class="badge basic">기본 포함</span></div>' +
     '<div class="trow"><span class="tband" style="font-size:13px"><b style="color:var(--gold-2);font-family:var(--mono)">' + first.days + '일 뒤</b>, ' +
       '<span class="blurchip">' + esc(m.contact.time) + '</span>경…</span></div>' +
     '<div class="tchips"><span class="tchip"><span class="blurchip">' + first.md + '</span></span>' +
@@ -1178,29 +1256,52 @@ function renderSample(){
     '<p class="tmicro">상대 일지와 합(合)·상생을 계산해 고른 날이에요</p></li>';
 
   /* 04 먼저 연락 — 판정 가림 */
-  h += '<li><div class="th"><span class="no">04</span><b>먼저 연락해도 될까</b><span class="k">비공개</span></div>' +
+  h += '<li><div class="th"><span class="no">04</span><b>먼저 연락해도 될까</b><span class="badge basic">기본 포함</span></div>' +
     veilBlock('<p class="ttext">' + esc(m.contact.verdict) + ' — ' + esc(m.contact.line) + '</p>', '판정 · 결제 후 공개') + '</li>';
 
   /* 05 피해야 할 행동 — 내용 가림 */
-  h += '<li><div class="th"><span class="no">05</span><b>피해야 할 행동</b><span class="k">4가지</span></div>' +
+  h += '<li><div class="th"><span class="no">05</span><b>피해야 할 행동 4가지</b><span class="badge basic">기본 포함</span></div>' +
     veilBlock('<ul class="avoid" style="margin-top:2px">' + m.avoid.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>', '4가지 · 결제 후 공개') + '</li>';
 
   /* 06 30일 가이드 — 설명 가림 */
-  h += '<li><div class="th"><span class="no">06</span><b>30일 가이드</b><span class="k">4주 흐름</span></div>' +
+  h += '<li><div class="th"><span class="no">06</span><b>30일 가이드</b><span class="badge basic">기본 포함</span></div>' +
     '<ul class="timeline" style="margin-top:8px">' + m.weeks.map(function(w, i){
       return '<li><b>' + (i+1) + '주</b><span>' + esc(w.title) + ' — ' +
         ((i < 1) ? esc(w.desc) : '<span class="blurchip">' + esc(w.desc.slice(0, 10)) + '</span>') + '</span></li>';
     }).join('') + '</ul></li>';
 
+  /* 07~09 — 심화 전용 */
+  h += '<li class="deepitem"><div class="th"><span class="no">07</span><b>추천 연락 문장 3개</b><span class="badge deep">심화 전용</span></div>' +
+    deepVeil('<div class="tprev">' + m.deep.sentences.map(function(s, i){
+      return '<p class="tline">' + (i + 1) + '. <span class="blurchip">' + esc(s) + '</span></p>';
+    }).join('') + '</div>') +
+    '<p class="tmicro">그 사람 기질(' + esc(m.nature.h) + ')에 맞춰 고른 문장 — 그대로 보내도 되게</p></li>';
+
+  h += '<li class="deepitem"><div class="th"><span class="no">08</span><b>마음 열 때의 신호 4</b><span class="badge deep">심화 전용</span></div>' +
+    deepVeil('<div class="tprev">' + m.deep.signals.map(function(s){
+      return '<p class="tline">☐ <span class="blurchip">' + esc(s) + '</span></p>';
+    }).join('') + '</div>') +
+    '<p class="tmicro">4개 중 2개 이상 보이면 대화를 넓힐 때예요</p></li>';
+
+  h += '<li class="deepitem"><div class="th"><span class="no">09</span><b>' + (m.pt.proxy ? '내 인연 자리 풀이' : '그 사람 기질 풀이') + '</b><span class="badge deep">심화 전용</span></div>' +
+    '<div class="tchips"><span class="tchip">' + hz(pt.day[0], pt.day[1]) + ' · ' + ZODIAC[pt.day[1]] + '띠</span>' +
+      '<span class="tchip">' + esc(m.nature.k) + ' 기질 · ' + m.nature.h + '</span></div>' +
+    deepVeil('<p class="tline"><span class="blurchip">' + esc(m.nature.nature) + '</span></p>' +
+      '<p class="tline"><span class="blurchip">이 사람에게는 결론을 요구하는 말보다 장면을 건네는 말이 잘 통해요</span></p>') + '</li>';
+
   h += '</ul>';
 
-  h += '<div class="cloudnote">☁︎ 구름을 걷으면 <b>6항목 전체 + 심화 3항목</b>이 선명하게 열려요</div>';
-  h += '<button type="button" class="btn-main" data-go="step1">내 사주로 전체 공개하기</button>';
-  h += '<p class="note" style="text-align:center">결제 직후 화면에서 바로 · 저장·인쇄 가능</p>';
-  h += '</div>';
+  h += '<div class="cloudnote" id="sampleNote">☁︎ 구름을 걷으면 <b>9항목 전체</b>가 선명하게 열려요</div>' +
+    '<button type="button" class="btn-main" data-go="step1">내 사주로 심화 리포트 받기</button>' +
+    '<p class="note" style="text-align:center">심화 9,900원 · 기본 5,900원 · 결제 직후 화면에서 바로 · 저장·인쇄 가능</p>' +
+    '</div>';
 
   box.innerHTML = h;
   $$('#sampleOut [data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(b.getAttribute('data-go')); }); });
+  $$('#sampleOut [data-sm]').forEach(function(b){
+    b.addEventListener('click', function(){ setSampleMode(b.getAttribute('data-sm')); });
+  });
+  setSampleMode(S.sampleMode);
   animateArcs();
 }
 
@@ -1217,12 +1318,13 @@ function refreshOrder(){
   var p = planInfo(S.plan);
   $('#ordName').textContent = p.name;
   $('#ordAmount').textContent = won(p.price);
-  $('#barLabel').textContent = p.name;
+  $('#barLabel').textContent = S.plan === 'deep' ? '심화 · 9항목 전체' : '기본 · 6항목';
   $('#barPrice').textContent = won(p.price);
   var meP = readMyProfile();
   $('#ordWho').textContent = meP ? (($('#myName').value.trim() || '나') + ' · ' + meP.y + '.' + pad(meP.m) + '.' + pad(meP.d)) : '입력 대기';
   $('#ordContact').textContent = contactText();
   if (S.order){ $('#barCta').textContent = '리포트 다시 보기'; }
+  else { $('#barCta').textContent = S.plan === 'deep' ? '심화로 받기' : '기본으로 받기'; }
 }
 
 /* ===================== 7. 결제 시트 ===================== */
@@ -1492,24 +1594,24 @@ function renderReport(order, opts){
   /* 심화 */
   if (deepOn){
     html += '<div class="eyebrow" style="margin-top:26px"><i></i>Deep Report</div>' +
-      '<h2 style="font-size:19px">심화 리포트</h2>' +
+      '<h2 style="font-size:19px">심화 리포트 · 07~09</h2>' +
       '<ul class="rep" style="margin-top:8px">' +
-      '<li><div class="rh"><span class="no">S1</span><h3>추천 연락 문장 3개</h3><span class="k">기질 맞춤</span></div>' +
+      '<li><div class="rh"><span class="no">07</span><h3>추천 연락 문장 3개</h3><span class="k">기질 맞춤</span></div>' +
         '<div class="quote">' + m.deep.sentences.map(function(s,i){ return (i+1) + '. ' + esc(s); }).join('<br>') + '</div>' +
         '<p class="hint" style="margin-top:8px">' + esc(m.nature.h) + ' 기질에는 ' + esc(m.nature.tone) + '이 가장 잘 맞아요. 그대로 보내도 되고, 네 말투로 다듬어도 좋아요.</p>' +
       '</li>' +
-      '<li><div class="rh"><span class="no">S2</span><h3>마음 열 때의 신호 4</h3><span class="k">체크리스트</span></div>' +
+      '<li><div class="rh"><span class="no">08</span><h3>마음 열 때의 신호 4</h3><span class="k">체크리스트</span></div>' +
         '<ul class="avoid">' + m.deep.signals.map(function(s){ return '<li style="color:var(--ink-2)">' + esc(s) + '</li>'; }).join('') + '</ul>' +
         '<p class="hint" style="margin-top:8px">4개 중 2개 이상이 보이면, 그때가 대화를 넓힐 때예요.</p>' +
       '</li>' +
-      '<li><div class="rh"><span class="no">S3</span><h3>' + (m.pt.proxy ? '내 인연 자리 풀이' : '그 사람 기질 풀이') + '</h3><span class="k">' + m.nature.h + ' · ' + ZODIAC[pt.day[1]] + '띠</span></div>' +
+      '<li><div class="rh"><span class="no">09</span><h3>' + (m.pt.proxy ? '내 인연 자리 풀이' : '그 사람 기질 풀이') + '</h3><span class="k">' + m.nature.h + ' · ' + ZODIAC[pt.day[1]] + '띠</span></div>' +
         '<p>' + esc(m.pt.name) + '의 일주는 <span class="hl">' + hz(pt.day[0], pt.day[1]) + '(' + hzKr(pt.day[0], pt.day[1]) + ')</span>, 지지는 <span class="hl">' + ZODIAC[pt.day[1]] + '</span>의 기운이에요. ' + esc(m.nature.nature) + '</p>' +
         '<p>이 사람에게는 <span class="hl">결론을 요구하는 말</span>보다 <span class="hl">장면을 건네는 말</span>이 잘 통해요. “우리 다시 만나자”보다 “그때 그 카페, 아직 거기 있더라”처럼요.</p>' +
       '</li></ul>';
   } else {
     html += '<div class="order" style="margin-top:16px;text-align:center">' +
-      '<p style="margin:0;font-size:13px;color:var(--gold-2);font-family:var(--serif)">추천 연락 문장 3개 · 기질 풀이 · 신호 체크리스트</p>' +
-      '<p class="hint" style="margin:6px 0 0">심화 재회 리포트에서 열려요 (+' + won(CFG.price.upgrade - 0) + ')</p>' +
+      '<p style="margin:0;font-size:13px;color:var(--gold-2);font-family:var(--serif)">07~09 심화 3항목이 잠겨 있어요</p>' +
+      '<p class="hint" style="margin:6px 0 0">추천 연락 문장 3개 · 마음 열 때의 신호 4 · 기질 풀이 — 기본 5,900원에는 없는 항목이에요</p>' +
       '<button type="button" class="btn-main" id="upgradeBtn" style="margin-top:10px">심화로 열기 (추가 ' + won(CFG.price.deep - CFG.price.basic) + ')</button>' +
       '</div>';
   }
