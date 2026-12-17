@@ -40,6 +40,7 @@
     background:var(--night); color:var(--ink); font-family:var(--sans);
     font-size:15px; line-height:1.68; -webkit-font-smoothing:antialiased;
     overflow-x:hidden; -webkit-text-size-adjust:100%;
+    word-break:keep-all; overflow-wrap:break-word;
   }
   body::before{
     content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
@@ -72,12 +73,12 @@
   .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line-soft)}
   .hero::after{content:""; position:absolute; left:22px; right:22px; bottom:0; height:1px; background:linear-gradient(90deg,transparent,rgba(200,164,107,.4),transparent); pointer-events:none}
   .hero-img{position:absolute; inset:0; background-image:url("character.png"); background-size:cover; background-position:50% 22%;
-    filter:saturate(.68) contrast(1.04) brightness(.9); opacity:.8}
+    filter:saturate(.78) contrast(1.03) brightness(.95); opacity:.84}
   .hero-veil{
     position:absolute; inset:0;
     background:
-      linear-gradient(180deg, rgba(17,15,13,.28) 0%, rgba(17,15,13,.5) 38%, rgba(17,15,13,.9) 72%, #110F0D 100%),
-      radial-gradient(78% 48% at 50% 0%, rgba(17,15,13,.5), transparent 72%),
+      linear-gradient(180deg, rgba(17,15,13,.2) 0%, rgba(17,15,13,.44) 38%, rgba(17,15,13,.88) 72%, #110F0D 100%),
+      radial-gradient(78% 48% at 50% 0%, rgba(17,15,13,.42), transparent 72%),
       radial-gradient(60% 40% at 50% 100%, rgba(184,59,53,.16), transparent 74%);
   }
   .hero-in{position:relative; padding:22px 22px 24px}
@@ -212,8 +213,9 @@
   input::placeholder{color:#5E574E}
   input:focus{border-color:rgba(214,90,80,.55); box-shadow:0 0 0 3px rgba(184,59,53,.13); background:rgba(10,9,7,.75)}
   input:disabled{opacity:.4}
-  .check{display:flex; align-items:center; gap:8px; margin-top:9px; font-size:12px; color:var(--ink-2); cursor:pointer}
-  .check input{accent-color:#B83B35; width:16px; height:16px; flex:0 0 auto}
+  /* 폼 체크박스 줄 — label에만 적용 (avoid.check 목록과 겹치지 않게) */
+  label.check{display:flex; align-items:center; gap:8px; margin-top:9px; font-size:12px; color:var(--ink-2); cursor:pointer}
+  label.check input{accent-color:#B83B35; width:16px; height:16px; flex:0 0 auto}
   .seg{display:flex; gap:3px; background:rgba(10,9,7,.55); border:1px solid var(--line-soft); border-radius:6px; padding:3px}
   .seg button{flex:1; padding:8px 4px; border-radius:4px; font-size:12.5px; color:var(--muted);
     transition:background .34s var(--ease), color .34s var(--ease), box-shadow .34s var(--ease)}
@@ -260,7 +262,7 @@
   .plan-deep h4{font-size:17px; color:var(--gold-2)}
   .plan:not(.plan-deep) h4{font-size:15.5px; color:var(--ink-2)}
   .plan:not(.plan-deep) .price{color:var(--ink-2)}
-  .plan:not(.plan-deep) .plan-sub{color:var(--dim)}
+  .plan:not(.plan-deep) .plan-sub{color:var(--muted)}
   .plan-sub{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.66; letter-spacing:-.005em}
   .plan-sub b{color:var(--gold-2)}
   .plan ul li b{color:var(--gold-2); font-weight:600}
@@ -280,7 +282,7 @@
     transition:border-color .34s var(--ease), background .34s var(--ease), transform .34s var(--ease)}
   .pm .ic{flex:0 0 auto; width:22px; height:22px; border-radius:3px; display:grid; place-items:center; font-size:10px; font-weight:700; color:#171310; background:var(--gold)}
   .pm .t{flex:1; min-width:0}
-  .pm .t small{display:block; font-size:10px; color:var(--dim); margin-top:1px}
+  .pm .t small{display:block; font-size:10px; color:var(--muted); margin-top:1px}
   .pm .rad{width:15px; height:15px; border-radius:50%; border:1px solid rgba(243,237,226,.28); flex:0 0 auto; transition:box-shadow .34s var(--ease), border-color .34s var(--ease)}
   .pm.on{border-color:rgba(200,164,107,.6); background:rgba(200,164,107,.08); color:var(--ink)}
   .pm.on .rad{border-color:var(--gold-2); box-shadow:inset 0 0 0 3px var(--night), inset 0 0 0 9px var(--gold)}
