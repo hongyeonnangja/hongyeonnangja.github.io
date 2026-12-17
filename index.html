@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0A18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <title>홍연낭자 · 재회 연애사주</title>
 <meta name="description" content="생년월일시로 읽는 두 사람의 인연. 그 사람의 속마음부터 연락이 닿는 시기까지, 오행으로 풀어 드립니다.">
 <meta property="og:title" content="홍연낭자 · 재회 연애사주">
@@ -16,15 +20,15 @@
     --gold:#E6C88E; --gold-2:#F4E3BE; --gold-deep:#B98F4E;
     --lav:#BDB0FF; --rose:#EBA9A2;
     --ink:#F6F1E6; --ink-2:#CFC7BC; --muted:#8E879E; --dim:#6D6781;
-    --serif:"Hahmlet",Georgia,serif;
-    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","AppleMyungjo",Georgia,serif;
+    --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
     --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     background:var(--night); color:var(--ink); font-family:var(--sans);
-    font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+    font-size:15px; line-height:1.68; -webkit-font-smoothing:antialiased;
     overflow-x:hidden; -webkit-text-size-adjust:100%;
   }
   body::before{
@@ -66,12 +70,12 @@
   .brand{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
   .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--gold); box-shadow:0 0 10px rgba(230,200,142,.9)}
   .hero h1{
-    font-family:var(--serif); font-weight:600; letter-spacing:-.5px;
-    font-size:clamp(33px,9.4vw,43px); line-height:1.2; margin:118px 0 0;
+    font-family:var(--serif); font-weight:700; letter-spacing:-.02em;
+    font-size:clamp(33px,9.4vw,43px); line-height:1.24; margin:118px 0 0;
     text-shadow:0 2px 30px rgba(8,7,26,.8);
   }
   .hero h1 em{font-style:normal; display:block; color:var(--gold-2)}
-  .hero p.sub{margin:13px 0 0; color:var(--ink-2); font-size:13.5px; text-shadow:0 1px 14px rgba(8,7,26,.85)}
+  .hero p.sub{margin:13px 0 0; color:var(--ink-2); font-size:13.5px; line-height:1.72; letter-spacing:-.01em; text-shadow:0 1px 14px rgba(8,7,26,.85)}
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:15px}
   .chip{font-size:11.5px; color:var(--gold-2); border:1px solid var(--line); background:rgba(8,7,26,.45); border-radius:99px; padding:5px 11px}
   .hero-cta{display:flex; gap:8px; margin-top:17px}
@@ -85,17 +89,17 @@
   .sec{margin-top:40px; scroll-margin-top:16px}
   .eyebrow{display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-deep)}
   .eyebrow i{display:block; width:16px; height:1px; background:linear-gradient(90deg,var(--gold),transparent)}
-  h2{font-family:var(--serif); font-weight:600; font-size:22px; letter-spacing:-.3px; margin:10px 0 4px}
-  .lede{margin:0 0 18px; color:var(--muted); font-size:13px}
+  h2{font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:-.02em; line-height:1.42; margin:10px 0 4px}
+  .lede{margin:0 0 18px; color:var(--muted); font-size:13px; line-height:1.72; letter-spacing:-.01em}
 
   /* ---------- 스토리 ---------- */
-  .story{border:1px solid var(--line-soft); border-radius:20px; padding:20px 18px 18px; background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+  .story{border:1px solid var(--line-soft); border-radius:20px; padding:20px 18px 18px; background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); font-family:var(--serif)}
   .story .beats{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:14px}
   .story .beats li{display:grid; grid-template-columns:22px 1fr; gap:11px; align-items:start}
   .story .beats .n{font-family:var(--mono); font-size:10px; color:var(--gold-deep); border:1px solid var(--line-soft); border-radius:5px; text-align:center; padding:2px 0; margin-top:3px}
-  .story .beats p{margin:0; font-size:13px; color:var(--ink-2); line-height:1.72}
-  .story .beats p b{color:var(--gold-2); font-weight:600}
-  .story .quo{margin:15px 0 0; padding:12px 14px; border-left:2px solid var(--line); background:rgba(255,255,255,.03); border-radius:0 12px 12px 0; font-family:var(--serif); font-size:14px; color:var(--gold-2); line-height:1.7}
+  .story .beats p{margin:0; font-family:var(--serif); font-size:13.5px; color:var(--ink-2); line-height:1.9; letter-spacing:-.01em}
+  .story .beats p b{color:var(--gold-2); font-weight:700}
+  .story .quo{margin:15px 0 0; padding:12px 14px; border-left:2px solid var(--line); background:rgba(255,255,255,.03); border-radius:0 12px 12px 0; font-family:var(--serif); font-size:14.5px; font-weight:500; color:var(--gold-2); line-height:1.82; letter-spacing:-.01em}
   .story .quo span{display:block; font-family:var(--sans); font-size:11.5px; color:var(--muted); margin-top:5px; font-style:normal}
 
   /* ---------- 점수 게이지 ---------- */
@@ -110,8 +114,8 @@
   .gauge .val{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1}
   .gauge .val b{font-family:var(--mono); font-size:27px; font-weight:700; color:var(--gold-2); letter-spacing:-1px}
   .gauge .val span{font-size:9.5px; letter-spacing:.18em; color:var(--gold-deep); margin-top:6px}
-  .score-txt h3{margin:0; font-family:var(--serif); font-size:17px; font-weight:600; color:var(--gold-2); line-height:1.4}
-  .score-txt p{margin:6px 0 0; font-size:12.5px; color:var(--ink-2); line-height:1.6}
+  .score-txt h3{margin:0; font-family:var(--serif); font-size:17px; font-weight:700; color:var(--gold-2); line-height:1.45; letter-spacing:-.01em}
+  .score-txt p{margin:6px 0 0; font-family:var(--serif); font-size:12.8px; color:var(--ink-2); line-height:1.78; letter-spacing:-.005em}
   .sample-tag{position:absolute; top:13px; right:13px; font-family:var(--mono); font-size:9px; letter-spacing:.16em; color:var(--lav); border:1px solid rgba(189,176,255,.35); background:rgba(189,176,255,.1); border-radius:99px; padding:2px 8px}
 
   /* ---------- 리포트 목록 ---------- */
@@ -119,11 +123,12 @@
   .rep li{padding:16px 16px 15px; border:1px solid var(--line-soft); border-radius:18px; background:var(--card)}
   .rep .rh{display:flex; align-items:baseline; gap:9px}
   .rep .no{font-family:var(--mono); font-size:10.5px; color:var(--gold-deep); letter-spacing:.1em}
-  .rep h3{margin:0; font-family:var(--serif); font-size:16px; font-weight:600; letter-spacing:-.2px; flex:1}
+  .rep h3{margin:0; font-family:var(--serif); font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.42; flex:1}
   .rep .k{font-size:11.5px; color:var(--gold); white-space:nowrap}
-  .rep p{margin:9px 0 0; font-size:13px; color:var(--ink-2); line-height:1.7}
+  .rep p{margin:9px 0 0; font-family:var(--serif); font-size:13.2px; color:var(--ink-2); line-height:1.88; letter-spacing:-.005em}
+  .rep p.hint{font-family:var(--sans); font-size:11.5px; line-height:1.68; letter-spacing:0}
   .rep p + p{margin-top:7px}
-  .rep .hl{color:var(--gold-2); font-weight:600}
+  .rep .hl{color:var(--gold-2); font-weight:700}
   .bars{display:flex; gap:5px; margin-top:11px; align-items:flex-end}
   .bars i{display:block; border-radius:5px; background:linear-gradient(180deg,rgba(230,200,142,.55),rgba(230,200,142,.2)); flex:1}
   .bars i.b2{background:linear-gradient(180deg,rgba(189,176,255,.5),rgba(189,176,255,.16))}
@@ -131,14 +136,14 @@
   .legend{display:flex; gap:12px; margin-top:7px; font-size:10.5px; color:var(--muted)}
   .legend span::before{content:""; display:inline-block; width:7px; height:7px; border-radius:2px; margin-right:5px; background:currentColor; vertical-align:1px}
   .legend .a{color:var(--gold)} .legend .b{color:var(--lav)} .legend .c{color:#cfc7bc}
-  .quote{margin:10px 0 0; padding:11px 13px; border-left:2px solid var(--line); background:rgba(255,255,255,.03); border-radius:0 10px 10px 0; font-size:12.5px; color:var(--ink-2); line-height:1.75}
-  .quote b{color:var(--rose); font-weight:600}
+  .quote{margin:10px 0 0; padding:11px 13px; border-left:2px solid var(--line); background:rgba(255,255,255,.03); border-radius:0 10px 10px 0; font-family:var(--serif); font-size:13px; color:var(--ink-2); line-height:1.88; letter-spacing:-.005em}
+  .quote b{color:var(--rose); font-weight:700}
   .timeline{list-style:none; margin:11px 0 0; padding:0; display:grid; gap:9px}
   .timeline li{display:grid; grid-template-columns:52px 1fr; gap:10px; align-items:start}
   .timeline b{font-family:var(--mono); font-size:10.5px; color:var(--gold); border:1px solid var(--line-soft); border-radius:6px; padding:1px 0; text-align:center; margin-top:2px; white-space:nowrap}
-  .timeline span{font-size:12.5px; color:var(--ink-2); line-height:1.6}
+  .timeline span{font-family:var(--serif); font-size:13px; color:var(--ink-2); line-height:1.8; letter-spacing:-.005em}
   .avoid{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px}
-  .avoid li{font-size:12.5px; color:var(--ink-2); display:flex; gap:8px; align-items:flex-start; line-height:1.6}
+  .avoid li{font-family:var(--serif); font-size:13px; color:var(--ink-2); display:flex; gap:8px; align-items:flex-start; line-height:1.78; letter-spacing:-.005em}
   .avoid li::before{content:"✕"; color:var(--rose); font-size:10px; margin-top:5px; flex:0 0 auto}
   .avoid.check li::before{content:"☐"; color:var(--gold-deep); font-size:12px; margin-top:2px}
   .locked{position:relative; overflow:hidden}
@@ -196,11 +201,11 @@
   .plan{position:relative; display:block; padding:16px 15px; border:1px solid var(--line-soft); border-radius:18px; background:var(--card); cursor:pointer; transition:border-color .18s, background .18s}
   .plan input{position:absolute; opacity:0; pointer-events:none}
   .plan-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
-  .plan h4{margin:0; font-family:var(--serif); font-size:16px; font-weight:600; flex:1; min-width:0}
+  .plan h4{margin:0; font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:-.015em; line-height:1.4; flex:1; min-width:0}
   .plan .price{font-family:var(--mono); font-size:15px; color:var(--gold-2); font-weight:700}
   .plan .price small{font-family:var(--sans); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:2px}
   .plan ul{list-style:none; margin:9px 0 0; padding:0; display:grid; gap:3px}
-  .plan li{font-size:12px; color:var(--ink-2)}
+  .plan li{font-size:12px; color:var(--ink-2); line-height:1.68}
   .plan li::before{content:"·"; color:var(--gold-deep); margin-right:6px}
   .plan .best{font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:var(--lav); border:1px solid rgba(189,176,255,.32); background:rgba(189,176,255,.1); border-radius:99px; padding:1px 7px}
   .plan.sel{border-color:rgba(230,200,142,.75); background:linear-gradient(160deg,rgba(230,200,142,.14),rgba(230,200,142,.04)); box-shadow:0 0 0 1px rgba(230,200,142,.25), 0 20px 50px -34px rgba(230,200,142,.8)}
@@ -224,7 +229,7 @@
   .plan:not(.plan-deep) h4{font-size:15.5px; color:var(--ink-2)}
   .plan:not(.plan-deep) .price{color:var(--ink-2)}
   .plan:not(.plan-deep) .plan-sub{color:var(--dim)}
-  .plan-sub{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.55}
+  .plan-sub{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.66; letter-spacing:-.005em}
   .plan-sub b{color:var(--gold-2)}
   .plan ul li b{color:var(--gold-2); font-weight:600}
   .plan-foot{margin-top:10px; padding-top:9px; border-top:1px dashed rgba(226,196,148,.22); font-size:10.8px; color:var(--muted); line-height:1.5}
@@ -329,7 +334,7 @@
   .tearcard{position:relative; margin-top:6px; border:1px solid var(--line); border-radius:22px; padding:48px 16px 16px; background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 58%), radial-gradient(90% 60% at 80% 0%, rgba(189,176,255,.12), transparent 70%); box-shadow:0 30px 70px -52px rgba(230,200,142,.85)}
   .seal{position:absolute; top:13px; right:14px; width:50px; height:50px; border-radius:9px; border:1.5px solid rgba(233,138,128,.55); color:#E98A80; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:17px; line-height:1.05; letter-spacing:.02em; transform:rotate(-6deg); background:rgba(233,138,128,.08); box-shadow:inset 0 0 0 3px rgba(233,138,128,.12), 0 6px 18px -10px rgba(233,138,128,.7); text-align:center}
   .tc-head{padding-right:58px}
-  .tc-head h3{margin:6px 0 0; font-family:var(--serif); font-size:17px; font-weight:600; color:var(--ink); line-height:1.35}
+  .tc-head h3{margin:6px 0 0; font-family:var(--serif); font-size:17px; font-weight:700; color:var(--ink); line-height:1.4; letter-spacing:-.015em}
   .tagmini{display:inline-block; vertical-align:2px; margin-left:6px; font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; color:var(--lav); border:1px solid rgba(189,176,255,.35); background:rgba(189,176,255,.1); border-radius:99px; padding:1px 7px}
   .tc-sub{margin:5px 0 0; font-size:10.5px; color:var(--muted); font-family:var(--mono); letter-spacing:.02em}
   .wonkuk{width:100%; border-collapse:collapse; margin-top:13px; font-size:11.5px}
@@ -337,7 +342,7 @@
   .wonkuk th:first-child{text-align:left; padding-left:2px}
   .wonkuk td{border-top:1px solid rgba(226,196,148,.13); padding:7px 2px; text-align:center; vertical-align:middle}
   .wonkuk td:first-child{text-align:left; color:var(--gold-2); font-size:11px; padding-left:2px}
-  .wonkuk b{display:block; font-family:var(--serif); font-size:13.5px; color:var(--ink); line-height:1.25; font-weight:600}
+  .wonkuk b{display:block; font-family:var(--serif); font-size:13.5px; color:var(--ink); line-height:1.3; font-weight:700}
   .wonkuk small{font-size:8.5px; color:var(--muted); display:block}
   .ohang{margin-top:15px}
   .oh-t{font-family:var(--mono); font-size:9px; letter-spacing:.16em; color:var(--gold-deep); margin-bottom:7px; display:flex; justify-content:space-between}
@@ -351,13 +356,13 @@
   .teasers li{position:relative; overflow:hidden; border:1px solid var(--line-soft); border-radius:14px; padding:10px 12px 11px; background:rgba(255,255,255,.03)}
   .th{display:flex; align-items:center; gap:8px; position:relative; z-index:2}
   .th .no{font-family:var(--mono); font-size:9.5px; color:var(--gold-deep); letter-spacing:.08em}
-  .th b{flex:1; min-width:0; font-family:var(--serif); font-size:13.5px; font-weight:600; color:var(--ink)}
+  .th b{flex:1; min-width:0; font-family:var(--serif); font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
   .th .k{font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.06em}
   .trow{margin-top:8px; display:flex; align-items:center; gap:10px}
   .tnum{font-family:var(--mono); font-size:23px; font-weight:700; color:var(--gold-2); line-height:1}
   .tnum span{font-size:10px; color:var(--gold-deep); margin-left:2px; font-family:var(--sans); font-weight:400}
-  .tband{font-size:11.5px; color:var(--ink-2); line-height:1.5}
-  .tmicro{margin-top:7px; font-size:11px; color:var(--muted); line-height:1.6}
+  .tband{font-family:var(--serif); font-size:12px; color:var(--ink-2); line-height:1.7; letter-spacing:-.005em}
+  .tmicro{margin-top:7px; font-size:11px; color:var(--muted); line-height:1.62}
   .tchips{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
   .tchip{font-family:var(--mono); font-size:10px; color:var(--gold-2); border:1px solid var(--line-soft); border-radius:7px; padding:2px 8px}
   .blurchip{display:inline-block; filter:blur(3.4px); -webkit-filter:blur(3.4px); background:rgba(189,176,255,.26); border-radius:5px; padding:0 6px; color:var(--ink); letter-spacing:.06em}
@@ -416,8 +421,9 @@
   .teasers li.deepitem.off .blurchip{opacity:.5}
   .tearcard[data-mode="deep"] .deepitem .veil em.vb{display:none}
   .tearcard[data-mode="basic"] .deepitem .veil em.vd{display:none}
-  .tline{margin:6px 0 0; font-size:11.5px; color:var(--ink-2); line-height:1.6}
+  .tline{margin:6px 0 0; font-family:var(--serif); font-size:12.5px; color:var(--ink-2); line-height:1.78; letter-spacing:-.005em}
   .tline .blurchip{padding:0 5px}
+  .teasers .ttext{margin:0; font-family:var(--serif); font-size:13px; color:var(--ink-2); line-height:1.82; letter-spacing:-.005em}
 
   @media print{
     body{background:#fff !important; color:#111}
@@ -643,7 +649,7 @@
       <span>고객센터 — 카카오톡 채널 / 이메일 (개시 시 기입)</span>
       <span>환불 규정 — 리포트 생성 후에는 환불이 어려워요.</span>
     </div>
-    <div class="sig" id="sig">HONGYEON NANGJA · TEST BUILD v4 · 2026.12</div>
+    <div class="sig" id="sig">HONGYEON NANGJA · TEST BUILD v5 · 2026.12</div>
   </footer>
 
   <div class="admin" id="adminPanel">
@@ -1827,7 +1833,8 @@ function printableHTML(order){
   var rows = '';
   function li(t, body){ return '<div class="b"><h4>' + t + '</h4>' + body + '</div>'; }
   var out = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>홍연낭자 재회사주 · ' + esc(m.me.name) + '</title>';
-  out += '<style>body{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#222;line-height:1.75;font-size:14px}' +
+  out += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap">';
+  out += '<style>body{font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#222;line-height:1.85;font-size:14px;letter-spacing:-.005em}' +
     'h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;border-bottom:1px solid #ddd;padding-bottom:6px}' +
     '.meta{color:#666;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}' +
     '.b{margin:0 0 14px}.b h4{margin:0 0 4px;font-size:14px}.b p{margin:0 0 6px}' +
