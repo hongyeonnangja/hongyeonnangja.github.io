@@ -1567,7 +1567,22 @@ function lockedCardHTML(no, title, text){
     '</li>';
 }
 
+/* 저장된 주문의 리포트 모델이 없거나 예전 버전이면 입력값으로 다시 계산 */
+function ensureOrderModel(order){
+  var m = order && order.model;
+  if (m && m.first && m.me && m.pt && m.dates && m.contact) return m;
+  try {
+    var meC = buildChart(order.profile.me);
+    var ptP = order.profile.pt;
+    var ptC = ptP ? buildChart(ptP) : null;
+    if (!ptC || ptC.err) ptC = partnerProxy();
+    order.model = buildModel(meC, ptC, order.plan);
+  } catch(e){ /* 계산이 안 되면 있는 모델로 그린다 */ }
+  return order.model;
+}
+
 function renderReport(order, opts){
+  ensureOrderModel(order);
   var silent = !!(opts && opts.silent);
   var m = order.model;
   var me = m.me.chart, pt = m.pt.chart;
@@ -1804,6 +1819,7 @@ function doUpgrade(gap){
 
 /* ===================== 9. 저장 / 인쇄 ===================== */
 function printableHTML(order){
+  ensureOrderModel(order);
   var m = order.model, me = m.me.chart, pt = m.pt.chart;
   var deepOn = order.plan === 'deep' || order.deepUpgrade;
   var rows = '';
