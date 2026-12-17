@@ -1510,6 +1510,11 @@ function openSheet(){
   sheet.classList.add('on');
   lockScroll(true);
 }
+/* 시트 부제 — 화면 단계에 맞춰 바꿈 */
+function sheetLede(t){
+  var el = document.querySelector('.sheet .slede');
+  if (el) el.textContent = t;
+}
 /* 뚝 끊기지 않고 내려가며 닫힘 */
 function closeSheet(){
   if (!sheet.classList.contains('on') || sheet.classList.contains('closing')) return;
@@ -1563,6 +1568,7 @@ function paySummaryHTML(){
 function openConfirm(){
   if (!validateBeforePay()) return;
   sheetTitle.textContent = '주문 확인';
+  sheetLede('결제 전 마지막으로 확인해 주세요.');
   sheetBody.innerHTML =
     '<p class="slede" style="margin-top:8px">아래 내용으로 결제를 진행할게요. 테스트 모드라 실제 금액은 빠져나가지 않아요.</p>' +
     paySummaryHTML() +
@@ -1610,6 +1616,7 @@ function handleTossReturn(){
 
 function runPayment(){
   sheetTitle.textContent = '결제 진행 중';
+  sheetLede('결제를 승인하고 리포트를 만드는 중이에요.');
   var steps = ['주문 생성', 'PG 승인 요청', '승인 확인', '리포트 생성'];
   sheetBody.innerHTML = '<div class="spin"></div>' +
     '<div class="proc" id="proc">' + steps.map(function(s,i){
@@ -1668,6 +1675,7 @@ function finish(){
 
 function renderSuccess(order){
   sheetTitle.textContent = '결제 완료';
+  sheetLede('아래 영수증으로 결제가 끝났어요.');
   sheetBody.innerHTML =
     '<div class="receipt" style="margin-top:12px">' +
       '<div class="rt"><span class="testbadge">' + (order.mode === 'live' ? 'PAID' : 'TEST PAID') + '</span> 결제 영수증</div>' +
@@ -1903,6 +1911,7 @@ function openUpgrade(){
   if (o.plan === 'deep' || o.deepUpgrade){ toast('이미 심화 리포트예요'); return; }
   var gap = CFG.price.deep - CFG.price.basic;
   sheetTitle.textContent = '심화 열기 · 차액 결제';
+  sheetLede('이미 만든 리포트에 심화 5항목을 더해요.');
   sheetBody.innerHTML = '<p class="slede" style="margin-top:8px">이미 만든 리포트에 심화 5항목을 더해요. 사주는 저장된 값 그대로라 <b style="color:var(--ink-2)">다시 입력하지 않아도 돼요.</b></p>' +
     '<div class="order" style="margin-top:12px">' +
       '<div class="orow"><span>기존 주문</span><b>' + esc(o.no) + '</b></div>' +
@@ -1920,6 +1929,7 @@ function openUpgrade(){
   $('#upPay').onclick = function(){
     if (!$('#upAgree').checked){ toast('차액 결제 동의에 체크해 주세요'); return; }
     sheetTitle.textContent = '차액 결제 진행 중';
+    sheetLede('차액을 승인하고 잠긴 항목을 여는 중이에요.');
     var steps = ['추가 주문 생성', 'PG 승인(모의)', '심화 5항목 잠금 해제'];
     sheetBody.innerHTML = '<div class="spin"></div>' +
       '<div class="proc" id="proc2">' + steps.map(function(s, i){
