@@ -140,6 +140,7 @@
   .avoid{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px}
   .avoid li{font-size:12.5px; color:var(--ink-2); display:flex; gap:8px; align-items:flex-start; line-height:1.6}
   .avoid li::before{content:"✕"; color:var(--rose); font-size:10px; margin-top:5px; flex:0 0 auto}
+  .avoid.check li::before{content:"☐"; color:var(--gold-deep); font-size:12px; margin-top:2px}
   .locked{position:relative; overflow:hidden}
   .locked .blur{filter:blur(4.5px); opacity:.55; pointer-events:none; user-select:none}
   .locked .lockmsg{position:absolute; inset:auto 12px 12px; text-align:center; font-size:11.5px; color:var(--gold-2); background:rgba(10,9,26,.86); border:1px solid rgba(230,200,142,.3); border-radius:11px; padding:8px 10px; line-height:1.5}
@@ -1681,7 +1682,7 @@ function renderReport(order, opts){
         '<p class="hint" style="margin-top:8px">' + esc(m.nature.h) + ' 기질에는 ' + esc(m.nature.tone) + '이 가장 잘 맞아요. 그대로 보내도 되고, 네 말투로 다듬어도 좋아요.</p>' +
       '</li>' +
       '<li><div class="rh"><span class="no">08</span><h3>마음 열 때의 신호 4</h3><span class="k">체크리스트</span></div>' +
-        '<ul class="avoid">' + m.deep.signals.map(function(s){ return '<li style="color:var(--ink-2)">' + esc(s) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="avoid check">' + m.deep.signals.map(function(s){ return '<li style="color:var(--ink-2)">' + esc(s) + '</li>'; }).join('') + '</ul>' +
         '<p class="hint" style="margin-top:8px">4개 중 2개 이상이 보이면, 그때가 대화를 넓힐 때예요.</p>' +
       '</li>' +
       '<li><div class="rh"><span class="no">09</span><h3>' + (m.pt.proxy ? '내 인연 자리 풀이' : '그 사람 기질 풀이') + '</h3><span class="k">' + m.nature.h + ' · ' + ZODIAC[pt.day[1]] + '띠</span></div>' +
@@ -1715,7 +1716,7 @@ function renderReport(order, opts){
   $('#receipt').innerHTML = '<div class="receipt">' +
     '<div class="rt"><span class="testbadge">' + (order.mode === 'live' ? 'PAID' : 'TEST PAID') + '</span> 주문 ' + order.no + '</div>' +
     (upSum
-      ? '<div class="orow" style="padding-top:10px"><span>기본 리포트 ' + won(CFG.price.basic) + '</span><b>' + won(CFG.price.basic) + '</b></div>' +
+      ? '<div class="orow" style="padding-top:10px"><span>기본 리포트</span><b>' + won(CFG.price.basic) + '</b></div>' +
         '<div class="orow"><span>심화 차액 결제 · ' + esc(upLast.method) + '</span><b>+' + won(upSum) + '</b></div>' +
         '<div class="orow total"><span>합계</span><b>' + won(order.amount) + '</b></div>' +
         '<div class="orow"><span>차액 승인시각</span><b>' + esc(upLast.at) + '</b></div>'
@@ -1803,6 +1804,7 @@ function doUpgrade(gap){
   o.upgrades.push({ no: o.no + '-U' + (o.upgrades.length + 1), at: at, amount: gap, method: methodName(S.method), methodKey: S.method, mode: CFG.mode, status: CFG.mode === 'live' ? 'paid' : 'test_paid' });
   o.deepUpgrade = true;
   o.plan = 'deep';
+  S.plan = 'deep';
   o.amount = CFG.price.basic + o.upgrades.reduce(function(a,u){ return a + (u.amount || 0); }, 0);
   var list = readOrders();
   for (var i=0;i<list.length;i++) if (list[i].no === o.no) list[i] = o;
