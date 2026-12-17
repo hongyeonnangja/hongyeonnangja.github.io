@@ -1563,7 +1563,7 @@ function lockedCardHTML(no, title, text){
     '<div class="rh"><span class="no">' + no + '</span><h3>' + title + '</h3><span class="k" style="color:var(--lav)">심화 전용</span></div>' +
     '<div class="blur"><p>' + esc(text) + '</p>' +
       '<div class="bars" style="margin-top:11px"><i style="height:16px"></i><i style="height:28px" class="b2"></i><i style="height:12px" class="b3"></i><i style="height:22px"></i><i style="height:30px" class="b2"></i></div></div>' +
-    '<div class="lockmsg" style="position:relative;inset:auto;margin-top:10px">🔒 심화 전용 항목이에요 — 이 리포트 맨 아래에서 <b>차액 ' + won(CFG.price.deep - CFG.price.basic) + '</b>로 바로 열 수 있어요</div>' +
+    '<div class="lockmsg" style="position:relative;inset:auto;margin-top:10px">🔒 심화 전용 항목이에요 — 이 리포트 맨 아래에서 <b>차액 ' + won(CFG.price.deep - CFG.price.basic) + '</b>으로 바로 열 수 있어요</div>' +
     '</li>';
 }
 
@@ -1974,6 +1974,15 @@ document.addEventListener('DOMContentLoaded', function(){
       S.plan = p.getAttribute('data-plan');
       refreshOrder();
     });
+  });
+
+  /* 잠긴 심화 항목 열기 — 리포트를 다시 그려도 살아 있게 위임으로 처리 */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== document.body){
+      if (t.id === 'upgradeBtn'){ openUpgrade(); return; }
+      t = t.parentNode;
+    }
   });
 
   /* 결제수단 */
