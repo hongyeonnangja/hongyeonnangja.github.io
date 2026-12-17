@@ -82,7 +82,7 @@
       radial-gradient(60% 40% at 50% 100%, rgba(184,59,53,.16), transparent 74%);
   }
   .hero-in{position:relative; padding:22px 22px 24px}
-  .brand{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
+  .brand{display:flex; align-items:center; gap:7px; padding-right:50px; font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
   .brand .dot{width:5px;height:5px;background:var(--hong); box-shadow:0 0 0 1px rgba(184,59,53,.35)}
   .hero-seal{position:absolute; top:20px; right:22px; width:38px; height:38px; display:flex; align-items:center; justify-content:center;
     font-family:var(--serif); font-size:12.5px; line-height:1.05; letter-spacing:.02em; color:var(--hong-2); text-align:center;
@@ -523,7 +523,7 @@
 
   /* 스크롤 리빌 — 과하지 않게, 한 번만 */
   @media (prefers-reduced-motion: no-preference){
-    .rv{opacity:0; transform:translateY(14px); transition:opacity .8s var(--ease), transform .8s var(--ease); transition-delay:var(--d,0ms); will-change:opacity,transform}
+    .rv{opacity:0; transform:translateY(14px); transition:opacity .8s var(--ease), transform .8s var(--ease); transition-delay:var(--d,0ms)}
     .rv.in{opacity:1; transform:none}
     #report .rep > li{-webkit-animation:rise .62s var(--ease) both; animation:rise .62s var(--ease) both}
     #report .rep > li:nth-child(2){animation-delay:.07s}
